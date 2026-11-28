@@ -43,3 +43,6 @@ next-env.d.ts
 # project docs (kept local)
 AGENTS.md
 /docs/
+
+# playwright screenshots
+/.playwright-mcp
