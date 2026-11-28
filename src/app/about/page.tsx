@@ -7,15 +7,15 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { aboutPage } from "@/data/about";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 import { AGENT_WHATSAPP_MESSAGE, buildWhatsAppLink } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: aboutPage.title,
   description: aboutPage.metaDescription,
-  alternates: { canonical: "/about" },
-  openGraph: { title: aboutPage.title, description: aboutPage.metaDescription, url: "/about" },
-};
+  path: "/about",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

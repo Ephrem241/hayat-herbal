@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { categories } from "@/data/products";
 import { siteUrl } from "@/lib/utils";
 
-/** Add each new top-level route here as it ships (terms, privacy). */
+/** Add each new top-level route here as it ships. */
 const staticRoutes = ["", "/products", "/about", "/gallery", "/contact"];
+const legalRoutes = ["/terms", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -11,6 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}${path}`,
       changeFrequency: "monthly" as const,
       priority: path === "" ? 1 : 0.8,
+    })),
+    ...legalRoutes.map((path) => ({
+      url: `${siteUrl}${path}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
     })),
     ...categories.map((c) => ({
       url: `${siteUrl}/products/${c.slug}`,

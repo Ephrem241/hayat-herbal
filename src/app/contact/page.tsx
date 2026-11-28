@@ -11,19 +11,15 @@ import { PageBanner } from "@/components/ui/PageBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { contactPage } from "@/data/contact";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 import { buildWhatsAppLink, externalLinkProps } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: contactPage.title,
   description: contactPage.metaDescription,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: contactPage.title,
-    description: contactPage.metaDescription,
-    url: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
