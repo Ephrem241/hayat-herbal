@@ -267,3 +267,19 @@ export const productsPage = {
     button: "Chat on WhatsApp",
   },
 };
+
+export const productHref = (p: Pick<Product, "category" | "slug">) =>
+  `/products/${p.category}/${p.slug}`;
+
+/** Copy for the product detail page. */
+export const productDetailPage = {
+  aboutTitle: "About this product",
+  priceTitle: "Price",
+  orderButton: "Order on WhatsApp",
+  inquiryButton: "Send an inquiry",
+  orderNote:
+    "Orders and price questions are answered on WhatsApp, by phone or through the contact form.",
+  highlights: ["100% natural", "Made in Ethiopia", "By Hayat Cosmo Industry PLC"],
+  relatedTitle: "More from",
+  backToCategory: "View all",
+};
