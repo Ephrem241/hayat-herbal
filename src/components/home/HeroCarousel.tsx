@@ -143,12 +143,12 @@ export function HeroCarousel({ slides, trustBadges, foundedYear, city }: HeroCar
         syncPause();
       }}
     >
-      {/* Background: visible on first paint, this is the LCP image. */}
+      {/* Background: visible on first paint (blur placeholder). The LCP is the first product image. */}
       <Image
         src={heroBackground}
         alt=""
         fill
-        preload
+        loading="eager"
         placeholder="blur"
         sizes="100vw"
         className="-z-20 object-cover"
@@ -290,7 +290,9 @@ export function HeroCarousel({ slides, trustBadges, foundedYear, city }: HeroCar
                         src={slide.image.src}
                         alt={slide.image.alt}
                         fill
-                        loading={i === 0 ? "eager" : "lazy"}
+                        // First product image is the LCP element: preload it at high priority.
+                        preload={i === 0}
+                        loading={i === 0 ? undefined : "lazy"}
                         sizes="(min-width: 1024px) 40vw, 90vw"
                         className="object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)]"
                       />

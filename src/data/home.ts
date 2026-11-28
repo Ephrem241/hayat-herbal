@@ -53,7 +53,8 @@ export const aboutTeaser = {
     src: "/video/hayat-intro.mp4",
     title: "Hayat Herbal introduction video",
   } as { src: string; title: string } | undefined,
-  cta: { label: "Learn More", href: "/about" },
+  /** srLabel completes the link text for screen readers (visible text stays as in the mockup). */
+  cta: { label: "Learn More", srLabel: " about Hayat Cosmo", href: "/about" },
 };
 
 export const homeHeadings = {
