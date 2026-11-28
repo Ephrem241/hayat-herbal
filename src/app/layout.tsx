@@ -17,8 +17,17 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   weight: ["600", "700"],
-  style: ["normal", "italic"],
   display: "swap",
+});
+
+// Only below-the-fold headings use it, so it is not preloaded and stays off the LCP path.
+const playfairItalic = Playfair_Display({
+  variable: "--font-playfair-italic",
+  subsets: ["latin"],
+  weight: ["600"],
+  style: "italic",
+  display: "swap",
+  preload: false,
 });
 
 const poppins = Poppins({
@@ -57,7 +66,7 @@ const whatsappHref = buildWhatsAppLink();
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${playfair.variable} ${poppins.variable} h-full`}>
+    <html lang="en" className={`${playfair.variable} ${playfairItalic.variable} ${poppins.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

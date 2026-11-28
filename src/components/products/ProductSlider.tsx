@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { useReducedMotion } from "motion/react";
 import { useCallback, useMemo, useRef } from "react";
-import { ButtonArrow } from "@/components/ui/Button";
 import { CarouselArrow, CarouselDots } from "@/components/ui/CarouselControls";
 import { useCarouselState } from "@/lib/useCarouselState";
 import { FlipCard, type FlipCardProduct } from "./FlipCard";
+import { ProductSliderHeader, slideBasis, sliderTitleId } from "./ProductSliderHeader";
 
 interface ProductSliderProps {
   title: string;
@@ -60,7 +59,7 @@ export function ProductSlider({ title, href, products }: ProductSliderProps) {
     [api, reduce],
   );
 
-  const titleId = `slider-${href.split("/").pop()}`;
+  const titleId = sliderTitleId(href);
   const showControls = snapCount > 1;
 
   return (
@@ -70,19 +69,7 @@ export function ProductSlider({ title, href, products }: ProductSliderProps) {
       aria-labelledby={titleId}
       className="relative"
     >
-      <div className="mb-4 flex items-end justify-between gap-4">
-        <h3 id={titleId} className="text-2xl font-semibold text-green-900 md:text-[1.7rem]">
-          {title}
-        </h3>
-        <Link
-          href={href}
-          className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-green-700 hover:text-green-900"
-        >
-          View all
-          <span className="sr-only"> {title}</span>
-          <ButtonArrow />
-        </Link>
-      </div>
+      <ProductSliderHeader id={titleId} title={title} href={href} />
 
       <div ref={viewportRef} className="-mx-3 overflow-hidden py-4">
         <div className="flex touch-pan-y">
@@ -92,7 +79,7 @@ export function ProductSlider({ title, href, products }: ProductSliderProps) {
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${products.length}`}
-              className="min-w-0 flex-[0_0_80%] px-3 min-[481px]:flex-[0_0_66%] md:flex-[0_0_50%] lg:flex-[0_0_33.333%]"
+              className={slideBasis}
             >
               <FlipCard product={product} onFlipChange={onFlipChange} />
             </div>
@@ -100,18 +87,26 @@ export function ProductSlider({ title, href, products }: ProductSliderProps) {
         </div>
       </div>
 
-      {showControls && (
-        <div className="mt-2 flex items-center justify-center gap-3">
-          <CarouselArrow direction="prev" onClick={prev} label={`Previous ${title}`} tone="dark" />
-          <CarouselDots
-            count={snapCount}
-            selected={selected}
-            onSelect={goTo}
-            itemLabel={`${title} slide`}
-          />
-          <CarouselArrow direction="next" onClick={next} label={`Next ${title}`} tone="dark" />
-        </div>
-      )}
+      {/* Row height is reserved so the controls appearing after Embla measures cause no shift. */}
+      <div className="mt-2 flex h-11 items-center justify-center gap-3">
+        {showControls && (
+          <>
+            <CarouselArrow
+              direction="prev"
+              onClick={prev}
+              label={`Previous ${title}`}
+              tone="dark"
+            />
+            <CarouselDots
+              count={snapCount}
+              selected={selected}
+              onSelect={goTo}
+              itemLabel={`${title} slide`}
+            />
+            <CarouselArrow direction="next" onClick={next} label={`Next ${title}`} tone="dark" />
+          </>
+        )}
+      </div>
     </div>
   );
 }

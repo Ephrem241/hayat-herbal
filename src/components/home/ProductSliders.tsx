@@ -1,4 +1,4 @@
-import { ProductSlider } from "@/components/products/ProductSlider";
+import { LazyProductSlider } from "@/components/products/LazyProductSlider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { categories, getProductsByCategory } from "@/data/products";
 import { toFlipCardProduct } from "@/lib/productCards";
@@ -12,7 +12,7 @@ export function ProductSliders({ title, subtitle }: { title: string; subtitle: s
         </SectionHeading>
         <div className="space-y-14 md:space-y-16">
           {categories.map((cat) => (
-            <ProductSlider
+            <LazyProductSlider
               key={cat.slug}
               title={cat.name}
               href={`/products/${cat.slug}`}
