@@ -1,18 +1,7 @@
 import { ProductSlider } from "@/components/products/ProductSlider";
-import type { FlipCardProduct } from "@/components/products/FlipCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { categories, formatPrice, getProductsByCategory, type Product } from "@/data/products";
-import { buildWhatsAppLink, productWhatsAppMessage } from "@/lib/whatsapp";
-
-/** Only the fields a card needs go to the client bundle. */
-export const toFlipCardProduct = (p: Product): FlipCardProduct => ({
-  slug: p.slug,
-  name: p.name,
-  short: p.short,
-  image: p.image,
-  priceLabel: formatPrice(p.price),
-  orderHref: buildWhatsAppLink(productWhatsAppMessage(p.name)),
-});
+import { categories, getProductsByCategory } from "@/data/products";
+import { toFlipCardProduct } from "@/lib/productCards";
 
 export function ProductSliders({ title, subtitle }: { title: string; subtitle: string }) {
   return (
