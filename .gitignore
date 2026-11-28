@@ -46,3 +46,5 @@ AGENTS.md
 
 # playwright screenshots
 /.playwright-mcp
+
+!.env.example
