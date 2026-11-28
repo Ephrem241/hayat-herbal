@@ -59,6 +59,7 @@ export function AboutTeaser({ content, paragraph }: AboutTeaserProps) {
             <p className="mt-5 leading-relaxed text-ink/85">{paragraph}</p>
             <ButtonLink href={content.cta.href} arrow className="mt-8">
               {content.cta.label}
+              <span className="sr-only">{content.cta.srLabel}</span>
             </ButtonLink>
           </Reveal>
         </div>

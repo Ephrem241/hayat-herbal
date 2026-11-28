@@ -2,6 +2,7 @@
 
 import { AnimatePresence, m } from "motion/react";
 import { useId, useState } from "react";
+import { LayoutMotion } from "@/components/motion/LayoutMotion";
 import { ease } from "@/lib/motion";
 import { CategoryTabs, type TabOption, type TabValue } from "./CategoryTabs";
 import { ProductCard, type ProductCardData } from "./ProductCard";
@@ -22,7 +23,7 @@ export function ProductGrid({ products, tabs }: ProductGridProps) {
   const activeLabel = tabs?.find((t) => t.value === active)?.label;
 
   return (
-    <>
+    <LayoutMotion>
       {tabs && (
         <div className="mb-10 md:mb-12">
           <CategoryTabs tabs={tabs} active={active} onSelect={setActive} controls={gridId} />
@@ -52,6 +53,6 @@ export function ProductGrid({ products, tabs }: ProductGridProps) {
           ))}
         </AnimatePresence>
       </m.ul>
-    </>
+    </LayoutMotion>
   );
 }
