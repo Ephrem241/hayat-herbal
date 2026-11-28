@@ -149,6 +149,8 @@ export function HeroCarousel({ slides, trustBadges, foundedYear, city }: HeroCar
         alt=""
         fill
         loading="eager"
+        // Decorative: the blur placeholder covers it, so it must not compete with the LCP image.
+        fetchPriority="low"
         placeholder="blur"
         sizes="100vw"
         className="-z-20 object-cover"
@@ -292,6 +294,7 @@ export function HeroCarousel({ slides, trustBadges, foundedYear, city }: HeroCar
                         fill
                         // First product image is the LCP element: preload it at high priority.
                         preload={i === 0}
+                        fetchPriority={i === 0 ? "high" : undefined}
                         loading={i === 0 ? undefined : "lazy"}
                         sizes="(min-width: 1024px) 40vw, 90vw"
                         className="object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)]"
