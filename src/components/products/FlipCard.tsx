@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { m, useReducedMotion } from "motion/react";
 import { RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -16,6 +17,8 @@ export interface FlipCardProduct {
   short: string;
   image: string;
   priceLabel: string;
+  /** Product detail page. */
+  href: string;
   orderHref: string;
 }
 
@@ -127,6 +130,13 @@ export function FlipCard({ product, onFlipChange, className }: FlipCardProps) {
             <WhatsAppIcon className="size-5" />
             Order on WhatsApp
           </a>
+          <Link
+            href={product.href}
+            aria-label={`View details for ${product.name}`}
+            className="pointer-events-auto relative z-10 mt-3 inline-flex min-h-11 items-center justify-center rounded-full text-sm font-semibold text-cream-100 underline-offset-4 hover:text-gold-500 hover:underline"
+          >
+            View details
+          </Link>
         </m.div>
       </m.div>
     </div>

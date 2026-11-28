@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { categories } from "@/data/products";
+import { categories, productHref, products } from "@/data/products";
 import { siteUrl } from "@/lib/utils";
 
 /** Add each new top-level route here as it ships. */
@@ -22,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/products/${c.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...products.map((p) => ({
+      url: `${siteUrl}${productHref(p)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }
