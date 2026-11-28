@@ -2,7 +2,7 @@
 
 import { m, useReducedMotion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
-import { fadeOnly, fadeUp, revealViewport, slideIn } from "@/lib/motion";
+import { fadeOnly, fadeUp, revealViewport, slideIn, withDelay } from "@/lib/motion";
 
 export type RevealVariant = "fadeUp" | "slideLeft" | "slideRight" | "slideUp";
 
@@ -33,16 +33,7 @@ export function Reveal({
 }: RevealProps) {
   const reduce = useReducedMotion();
   const base = reduce ? fadeOnly : variantsFor[variant];
-  const variants: Variants =
-    delay && !reduce
-      ? {
-          ...base,
-          show: {
-            ...(base.show as object),
-            transition: { ...((base.show as { transition?: object }).transition ?? {}), delay },
-          },
-        }
-      : base;
+  const variants = delay && !reduce ? withDelay(base, delay) : base;
 
   const Component = m[as];
   const viewProps = inherit

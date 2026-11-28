@@ -4,6 +4,7 @@ import type { ComponentType, SVGProps } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stagger } from "@/components/motion/Stagger";
 import { ButtonLink } from "@/components/ui/Button";
+import { LeafSprig } from "@/components/ui/Decor";
 import { Logo } from "@/components/ui/Logo";
 import { FacebookIcon, TelegramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/SocialIcons";
 import { site, type SocialKey } from "@/data/site";
@@ -19,18 +20,6 @@ const socials: { key: SocialKey; label: string; Icon: ComponentType<SVGProps<SVG
 
 const iconCircle =
   "grid size-11 place-items-center rounded-full bg-white text-green-900 transition-[background-color,transform] duration-200";
-
-/** Decorative leaf sprig bleeding into the footer corners (§4). */
-function LeafSprig({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className={className}>
-      <path d="M10 190C60 140 110 110 190 100" stroke="#6BBF3A" strokeWidth="3" fill="none" />
-      <path d="M60 150c-10-40 10-70 50-80-5 40-20 65-50 80Z" fill="#3E9B3F" />
-      <path d="M110 118c5-40 35-60 75-55-15 35-40 55-75 55Z" fill="#6BBF3A" />
-      <path d="M40 170c-35-15-45-45-30-80 25 25 35 50 30 80Z" fill="#2E7D32" />
-    </svg>
-  );
-}
 
 /** Cached so the static prerender can read the clock; refreshed on each build/revalidation. */
 async function CopyrightYear() {
