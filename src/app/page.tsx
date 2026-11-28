@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 // Temporary foundation check page; replaced by the real Home sections in the next step.
 export default function Home() {
   return (
-    <section className="bg-green-900 section-y text-white">
+    <section className="bg-green-900 pt-36 pb-24 text-white">
       <div className="container-site text-center">
         <Reveal>
           <h1 className="text-4xl font-bold md:text-6xl">

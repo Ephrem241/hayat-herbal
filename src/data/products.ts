@@ -227,7 +227,8 @@ export const products: Product[] = [
     category: "essential-oils",
     // TODO: confirm with client — description needed
     short: "Pure lemongrass essential oil from Hayat Herbal.",
-    image: img("essential-oils", "lemongrass-essential-oil"),
+    // TODO: confirm with client — no product photo yet; generic Hakeem essential oil image
+    image: "/images/categories/essential-oils.jpg",
   },
   {
     slug: "rosemary-essential-oil",
@@ -235,7 +236,8 @@ export const products: Product[] = [
     category: "essential-oils",
     // TODO: confirm with client — description needed
     short: "Pure rosemary essential oil from Hayat Herbal.",
-    image: img("essential-oils", "rosemary-essential-oil"),
+    // TODO: confirm with client — no product photo yet; generic Hakeem essential oil image
+    image: "/images/categories/essential-oils.jpg",
   },
 ];
 
