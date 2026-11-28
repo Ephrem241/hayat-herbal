@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { categories } from "@/data/products";
 import { siteUrl } from "@/lib/utils";
 
-/** Add each new top-level route here as it ships (gallery, contact, terms, privacy). */
-const staticRoutes = ["", "/products", "/about"];
+/** Add each new top-level route here as it ships (contact, terms, privacy). */
+const staticRoutes = ["", "/products", "/about", "/gallery"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
