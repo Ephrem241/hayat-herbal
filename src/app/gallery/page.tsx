@@ -4,18 +4,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { galleryItems, galleryPage } from "@/data/gallery";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: galleryPage.title,
   description: galleryPage.metaDescription,
-  alternates: { canonical: "/gallery" },
-  openGraph: {
-    title: galleryPage.title,
-    description: galleryPage.metaDescription,
-    url: "/gallery",
-  },
-};
+  path: "/gallery",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

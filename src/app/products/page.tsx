@@ -5,15 +5,15 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { products, productsPage } from "@/data/products";
 import { categoryTabs, productListJsonLd, toProductCardData } from "@/lib/productCards";
+import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: productsPage.title,
   description: productsPage.intro,
-  alternates: { canonical: "/products" },
-  openGraph: { title: productsPage.title, description: productsPage.intro, url: "/products" },
-};
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (

@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { LeafSprig } from "@/components/ui/Decor";
 import { Logo } from "@/components/ui/Logo";
 import { FacebookIcon, TelegramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/SocialIcons";
+import { privacyPage, termsPage } from "@/data/legal";
 import { site, type SocialKey } from "@/data/site";
 import { telHref } from "@/lib/utils";
 import { externalLinkProps } from "@/lib/whatsapp";
@@ -120,7 +121,7 @@ export function Footer() {
             <ul className="flex items-center gap-3">
               <li>
                 <Link href="/terms" className="hover:text-gold-500">
-                  Terms of Service
+                  {termsPage.title}
                 </Link>
               </li>
               <li aria-hidden="true" className="text-white/40">
@@ -128,7 +129,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/privacy" className="hover:text-gold-500">
-                  Privacy Policy
+                  {privacyPage.title}
                 </Link>
               </li>
             </ul>

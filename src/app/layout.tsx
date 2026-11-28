@@ -8,6 +8,7 @@ import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { categories } from "@/data/products";
 import { navLinks, site } from "@/data/site";
+import { baseOpenGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import "./globals.css";
@@ -35,12 +36,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: "en_US",
-    url: siteUrl,
-  },
+  openGraph: { ...baseOpenGraph, url: siteUrl },
   twitter: { card: "summary_large_image" },
 };
 

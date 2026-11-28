@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { categories, getCategory, getProductsByCategory, productsPage } from "@/data/products";
 import { categoryTabs, productListJsonLd, toProductCardData } from "@/lib/productCards";
+import { pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -21,13 +22,12 @@ export async function generateMetadata({
   const { category } = await params;
   const info = getCategory(category);
   if (!info) return {};
-  const path = `/products/${info.slug}`;
-  return {
+  return pageMetadata({
     title: info.name,
     description: info.blurb,
-    alternates: { canonical: path },
-    openGraph: { title: info.name, description: info.blurb, url: path, images: [info.image] },
-  };
+    path: `/products/${info.slug}`,
+    image: info.image,
+  });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/products/[category]">) {
