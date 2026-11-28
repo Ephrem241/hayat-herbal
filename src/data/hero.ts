@@ -26,7 +26,7 @@ export const heroSlides: HeroSlide[] = [
       "100% Natural & Pure",
     ],
     image: {
-      src: "/images/hero/black-cumin.png",
+      src: "/images/hero/black-cumin.webp",
       alt: "Bottle of Hayat Black Cumin Oil with black cumin seeds",
     },
     cta: { label: "Explore Our Products", href: "/products" },
@@ -41,7 +41,7 @@ export const heroSlides: HeroSlide[] = [
     },
     subtitle: "Hair and skin care made from natural ingredients.",
     points: ["Rosemary", "Carrot", "Aloe Vera", "Avocado", "& more"],
-    image: { src: "/images/hero/hair-oils.png", alt: "Range of Hayat herbal hair oil bottles" },
+    image: { src: "/images/hero/hair-oils.webp", alt: "Range of Hayat herbal hair oil bottles" },
     cta: { label: "Explore Hair Oils", href: "/products/hair-oils" },
   },
   {
@@ -51,7 +51,7 @@ export const heroSlides: HeroSlide[] = [
     subtitle:
       "Organic essential oils that use the therapeutic properties of plants to promote healing and well-being.",
     points: ["Eucalyptus", "Lemongrass", "Rosemary", "& more"],
-    image: { src: "/images/hero/eucalyptus.png", alt: "Hayat Eucalyptus Essential Oil bottle" },
+    image: { src: "/images/hero/eucalyptus.webp", alt: "Hayat Eucalyptus Essential Oil bottle" },
     cta: { label: "Explore Essential Oils", href: "/products/essential-oils" },
   },
   {
@@ -61,7 +61,7 @@ export const heroSlides: HeroSlide[] = [
     subtitle:
       "Herbal skin care made with plant-based ingredients for a cleanse that respects the skin's natural balance.",
     points: ["Garlic", "Turmeric", "Adey Abeba", "Myrrh Resin", "& more"],
-    image: { src: "/images/hero/soaps.png", alt: "Assortment of Hayat handmade herbal soaps" },
+    image: { src: "/images/hero/soaps.webp", alt: "Assortment of Hayat handmade herbal soaps" },
     cta: { label: "Explore Herbal Soaps", href: "/products/soaps" },
   },
 ];

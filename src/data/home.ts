@@ -17,20 +17,20 @@ export const offers: OfferCard[] = [
       "No Preservatives",
       "100% Natural & Pure",
     ],
-    image: { src: "/images/hero/black-cumin.png", alt: "Bottle of Hayat Black Cumin Oil" },
+    image: { src: "/images/hero/black-cumin.webp", alt: "Bottle of Hayat Black Cumin Oil" },
     href: "/products/black-cumin",
   },
   {
     title: "Eucalyptus Essential Oil",
     points: ["Respiratory Relief", "Immune Boost", "Mental Clarity"],
-    image: { src: "/images/hero/eucalyptus.png", alt: "Hakeem Eucalyptus Essential Oil bottle" },
+    image: { src: "/images/hero/eucalyptus.webp", alt: "Hakeem Eucalyptus Essential Oil bottle" },
     href: "/products/essential-oils",
   },
   {
     title: "Organic Hair and Skin Care",
     points: ["Rosemary, Carrot, Aloe Vera Oils", "Herbal Soaps & More"],
     image: {
-      src: "/images/hero/hair-oils.png",
+      src: "/images/hero/hair-oils.webp",
       alt: "Hayat clove, red onion and myrtus hair oils",
     },
     href: "/products/hair-oils",
@@ -45,7 +45,7 @@ export const aboutTeaser = {
   title: "Exposing Nature's Gift to the Community",
   image: {
     // TODO: confirm with client — swap for lifestyle photos (highlands, woman in traditional dress) when available
-    src: "/images/gallery/factory-processing-room.png",
+    src: "/images/gallery/factory-processing-room.webp",
     alt: "Stainless-steel mixing tanks and freshly filled hair oil bottles in the Hayat processing room",
   },
   /** Set to undefined to hide the play button when there is no video. */

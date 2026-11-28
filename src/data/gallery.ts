@@ -9,9 +9,9 @@ import certificate07 from "../../public/images/gallery/certificate-07.jpg";
 import certificate08 from "../../public/images/gallery/certificate-08.jpg";
 import certificate09 from "../../public/images/gallery/certificate-09.jpg";
 import certificate10 from "../../public/images/gallery/certificate-10.jpg";
-import distillation from "../../public/images/gallery/factory-2.png";
-import productionFloor from "../../public/images/gallery/factory-3.png";
-import processingRoom from "../../public/images/gallery/factory-processing-room.png";
+import distillation from "../../public/images/gallery/factory-2.webp";
+import productionFloor from "../../public/images/gallery/factory-3.webp";
+import processingRoom from "../../public/images/gallery/factory-processing-room.webp";
 
 export type GalleryGroup = "facility" | "certificates";
 
