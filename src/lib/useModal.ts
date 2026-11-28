@@ -8,13 +8,19 @@ const FOCUSABLE =
 /**
  * Dialog behaviour for drawers and modals: locks body scroll, closes on Esc,
  * traps Tab focus inside `ref`, focuses the first control on open and
- * restores focus to the opener on close.
+ * restores focus to the opener on close (or to `returnFocusRef`, since Safari does not focus
+ * buttons on click).
  */
-export function useModal(ref: RefObject<HTMLElement | null>, open: boolean, onClose: () => void) {
+export function useModal(
+  ref: RefObject<HTMLElement | null>,
+  open: boolean,
+  onClose: () => void,
+  returnFocusRef?: RefObject<HTMLElement | null>,
+) {
   useEffect(() => {
     if (!open) return;
     const panel = ref.current;
-    const opener = document.activeElement as HTMLElement | null;
+    const opener = returnFocusRef?.current ?? (document.activeElement as HTMLElement | null);
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
 
@@ -48,5 +54,5 @@ export function useModal(ref: RefObject<HTMLElement | null>, open: boolean, onCl
       document.body.style.overflow = overflow;
       opener?.focus();
     };
-  }, [open, onClose, ref]);
+  }, [open, onClose, ref, returnFocusRef]);
 }

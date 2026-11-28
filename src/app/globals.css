@@ -67,6 +67,16 @@
   }
 }
 
+/* Hero autoplay progress (original `.time`): full width → empty, once per slide. */
+@keyframes shrink-x {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

@@ -5,6 +5,9 @@ export const ease = [0.22, 1, 0.36, 1] as const;
 
 export const dur = { fast: 0.3, base: 0.5, slow: 0.8 } as const;
 
+/** Seconds each hero slide stays up (original 3s, slowed for reading, §6.1). */
+export const HERO_AUTOPLAY_S = 6;
+
 /** Spring used for pop-ins (badge, WhatsApp FAB). */
 export const popSpring: Transition = { type: "spring", stiffness: 260, damping: 18 };
 
@@ -50,3 +53,9 @@ export const lineGrow = (origin: "left" | "right"): Variants => ({
 
 /** Shared in-view settings for scroll reveals. */
 export const revealViewport = { once: true, amount: 0.25 } as const;
+
+/** Copy of `variants` whose `show` transition starts after `delay` seconds. */
+export const withDelay = (variants: Variants, delay: number): Variants => {
+  const show = variants.show as { transition?: Transition } & Record<string, unknown>;
+  return { ...variants, show: { ...show, transition: { ...show.transition, delay } } };
+};

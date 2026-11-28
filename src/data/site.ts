@@ -8,6 +8,8 @@ export const site = {
   phones: ["+251 972 585 858", "+251 952 686 868"],
   whatsapp: "251972585858", // TODO: confirm with client which number is on WhatsApp
   address: "18 Mazoriya, Kolfe Keraniyo, Addis Ababa, Ethiopia",
+  streetAddress: "18 Mazoriya, Kolfe Keraniyo",
+  city: "Addis Ababa",
   // TODO: confirm with client — "Since 2005" appears only in the mockup
   foundedYear: 2005,
   socials: {
