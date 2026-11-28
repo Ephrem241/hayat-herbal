@@ -12,7 +12,7 @@ import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { externalLinkProps } from "@/lib/whatsapp";
 import { MobileNav } from "./MobileNav";
-import { isActive, overlayRoutes, type NavItem } from "./nav";
+import { isActive, isOverlayRoute, type NavItem } from "./nav";
 
 export interface HeaderProps {
   items: NavItem[];
@@ -46,7 +46,7 @@ export function HeaderShell({
     setHidden(mobile && y > SCROLL_HIDE && y > prev);
   });
 
-  const overlay = pathname !== null && overlayRoutes.includes(pathname);
+  const overlay = isOverlayRoute(pathname);
   const solid = scrolled || !overlay;
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 

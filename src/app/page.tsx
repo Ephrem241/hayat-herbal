@@ -4,6 +4,7 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { OfferCards } from "@/components/home/OfferCards";
 import { ProductSliders } from "@/components/home/ProductSliders";
 import { Testimonials } from "@/components/home/Testimonials";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { heroSlides, trustBadges } from "@/data/hero";
 import { aboutTeaser, featuredCategories, homeHeadings, offers } from "@/data/home";
 import { categories } from "@/data/products";
@@ -52,11 +53,7 @@ export default function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // Static, trusted data only; "<" is escaped so the JSON cannot close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={jsonLd} />
       <HeroCarousel
         slides={heroSlides}
         trustBadges={trustBadges}

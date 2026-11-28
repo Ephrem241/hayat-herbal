@@ -14,5 +14,9 @@ export const isActive = (pathname: string | null, href: string) =>
   pathname !== null &&
   (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
-/** Routes whose first section is a dark full-bleed banner, so the header can sit on top transparently. */
-export const overlayRoutes = ["/"];
+/** Routes (and their sub-routes) whose first section is a dark full-bleed banner. */
+const overlayRoutes = ["/", "/products"];
+
+/** True when the header can sit transparently on top of the page's first section. */
+export const isOverlayRoute = (pathname: string | null) =>
+  overlayRoutes.some((href) => isActive(pathname, href));

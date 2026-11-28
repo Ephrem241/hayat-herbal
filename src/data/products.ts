@@ -251,3 +251,19 @@ export const getProduct = (category: string, slug: string) =>
 
 export const formatPrice = (price?: number) =>
   price === undefined ? "Ask for price" : `${price.toLocaleString("en-US")} ETB`;
+
+/** Copy for /products and the category pages. */
+export const productsPage = {
+  eyebrow: "100% Natural & Pure",
+  title: "Our Products",
+  intro:
+    "Herbal oils, essential oils, hair oils and handmade herbal soaps, made in Ethiopia from carefully selected herbs.",
+  banner: { src: "/images/brand/banner-background.jpg", alt: "" },
+  allTab: "All",
+  gridTitle: "Product list",
+  cta: {
+    title: "Can't find what you're looking for?",
+    text: "Ask us about availability, prices or becoming an agent, distributor or reseller.",
+    button: "Chat on WhatsApp",
+  },
+};
