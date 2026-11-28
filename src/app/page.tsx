@@ -32,7 +32,7 @@ const jsonLd = {
       name: site.name,
       parentOrganization: { "@id": `${siteUrl}/#organization` },
       url: siteUrl,
-      image: `${siteUrl}/images/hero/black-cumin.png`,
+      image: `${siteUrl}/images/hero/black-cumin.webp`,
       email: site.email,
       telephone: site.phones,
       description: site.description,

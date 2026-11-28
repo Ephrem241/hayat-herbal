@@ -20,7 +20,7 @@ export const aboutPage = {
     eyebrow: "Our Story",
     title: "Beauty and health from nature's gift",
     image: {
-      src: "/images/gallery/factory-2.png",
+      src: "/images/gallery/factory-2.webp",
       alt: "Stainless-steel steam distillation unit used to extract essential oils at the Hayat facility",
     },
   },
@@ -56,7 +56,7 @@ export const aboutPage = {
     title: "Get to know Hayat Herbal",
     text: "A short introduction to Hayat Cosmo Industry and the products we make.",
     poster: {
-      src: "/images/gallery/factory-3.png",
+      src: "/images/gallery/factory-3.webp",
       alt: "The Hayat production floor with mixing tanks, a filling table and the finished goods store",
     },
     /** Set to undefined to hide the play button when there is no video. */

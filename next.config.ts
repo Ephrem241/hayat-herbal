@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Serve images as-is from /public: Vercel Image Optimization quota returns 402.
+  // Source files are pre-compressed (WebP for the large cut-outs and photos).
+  images: { unoptimized: true },
   experimental: {
     agentFeedback: true,
   },

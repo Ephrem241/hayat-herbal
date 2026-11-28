@@ -11,9 +11,9 @@ Downloaded from the current site, https://hayat-herbals.com/assets/, on 2026-11-
 | `products/soaps/` | sulfur, myrrh-resin, turmeric, black-cumin, adey-abeba, garlic soaps | sulfer-soap, myrrh-soap, turmeric-soap, black-soap, adey-soap, garlic-soap1 |
 | `products/hakeem/` | argan, garlic, olive, rosemary, aloe-vera hair oils | hakim-argan-oil, hakim-garlic-oil, hakeem-olive, hakim-rosemery-oil, hakim-aloe-oil |
 | `products/essential-oils/` | eucalyptus-essential-oil.jpg | eucalyptus-oil |
-| `hero/` | black-cumin.png, hair-oils.png, eucalyptus.png, soaps.png (transparent cut-outs) | black_cumin-transparent, all-hayat-transparent, eucalyptus-transparent, allsoap-transparent |
+| `hero/` | black-cumin.webp, hair-oils.webp, eucalyptus.webp, soaps.webp (transparent cut-outs) | black_cumin-transparent, all-hayat-transparent, eucalyptus-transparent, allsoap-transparent |
 | `categories/` | black-cumin.jpg, hair-oils.jpg, soaps.jpg, hakeem.jpg, essential-oils.jpg | black-bg2, all-oil, garlic-soap1, hakim-argan-oil, hakim-essential-oil |
-| `gallery/` | certificate-01…10.jpg, factory-*.png | 02…11.jpeg, factory1/2/4.png |
+| `gallery/` | certificate-01…10.jpg, factory-*.webp | 02…11.jpeg, factory1/2/4.png |
 | `brand/` | hayat-logo-original.png, leaf-background.jpg, banner-background.jpg | hayat-logo, wall1, wall3 |
 | `about/` | herbal-capsule.png | about |
 | `testimonials/` | avatar-female.png (generic avatar) | female |
